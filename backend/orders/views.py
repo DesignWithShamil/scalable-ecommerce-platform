@@ -3,9 +3,9 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 from product.models import ProductVariant
-from .models import CartItem, Cart
-from .serializers import CartItemSerializer
-
+from .models import Address, CartItem, Cart
+from .serializers import AddressSerializer, CartItemSerializer
+from rest_framework.decorators import action
 
 class CartItemViewSet(ModelViewSet):
     serializer_class = CartItemSerializer
@@ -52,3 +52,30 @@ class CartItemViewSet(ModelViewSet):
 
         serializer = self.get_serializer(item)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+      
+     # 🔥🔥 CLEAR ENTIRE CART (IMPORTANT)
+    @action(detail=False, methods=["delete"], url_path="clear")
+    def clear_cart(self, request):
+        user = request.user
+
+        deleted_count, _ = CartItem.objects.filter(
+            cart__user=user
+        ).delete()
+
+        return Response(
+            {
+                "message": "Cart cleared successfully",
+                "deleted_items": deleted_count
+            },
+            status=status.HTTP_200_OK
+        )
+    
+class AddressViewSet(ModelViewSet):
+    serializer_class = AddressSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Address.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)

@@ -829,7 +829,10 @@ export default function Products() {
     try {
       const res = await getProducts(buildParams());
       const data = res.data ?? res;
-      const raw = data?.results ?? (Array.isArray(data) ? data : []);
+      
+      const raw = (data?.results ?? (Array.isArray(data) ? data : [])).filter(
+        (p) => p.is_active !== false,
+      );
       const count = data?.count ?? raw.length;
       setProducts(deduplicateProducts(raw));
       setTotalItems(count);

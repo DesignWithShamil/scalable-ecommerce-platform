@@ -23,7 +23,7 @@ function Header() {
           {/* Logo */}
           <div className="flex items-center">
             <Link
-               to="/"
+              to="/"
               className="text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >
               Logo
@@ -33,19 +33,19 @@ function Header() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             <Link
-               to="/"
+              to="/"
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
             >
               Home
             </Link>
             <Link
-               to="/Products"
+              to="/Products"
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
             >
               Products
             </Link>
             <Link
-               to="/wishlist"
+              to="/wishlist"
               className="relative text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
             >
               Wishlist
@@ -54,13 +54,19 @@ function Header() {
               </span>
             </Link>
             <Link
-               to="/cart"
+              to="/cart"
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
             >
               cart
             </Link>
             <Link
-               to="/profile"
+              to="/address"
+              className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
+            >
+             address
+            </Link>
+            <Link
+              to="/profile"
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
             >
               Profile
@@ -92,35 +98,35 @@ function Header() {
         >
           <nav className="flex flex-col space-y-2">
             <Link
-               to="/"
+              to="/"
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800 px-4 py-3 rounded-lg transition-all"
               onClick={() => setIsMenuOpen(false)}
             >
               Home
             </Link>
             <Link
-               to="/about"
+              to="/about"
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800 px-4 py-3 rounded-lg transition-all"
               onClick={() => setIsMenuOpen(false)}
             >
               About
             </Link>
             <Link
-               to="/services"
+              to="/services"
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800 px-4 py-3 rounded-lg transition-all"
               onClick={() => setIsMenuOpen(false)}
             >
               Services
             </Link>
             <Link
-               to="/contact"
+              to="/contact"
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800 px-4 py-3 rounded-lg transition-all"
               onClick={() => setIsMenuOpen(false)}
             >
               Contact
             </Link>
             <Link
-               to="/profile"
+              to="/profile"
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800 px-4 py-3 rounded-lg transition-all"
               onClick={() => setIsMenuOpen(false)}
             >

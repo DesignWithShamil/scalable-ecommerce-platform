@@ -6,7 +6,7 @@ import {
   createWishlist,
   deleteWishlist,
 } from "../../services/api/wishlistApi";
-import { addCartItem } from "../../services/api/cartApi";
+import { addCartItem } from "../../services/api/order/cartApi";
 
 /* ─── Auth ── */
 const isLoggedIn = () =>

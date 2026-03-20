@@ -24,6 +24,7 @@ import Products from "./pages/product/Products";
 import ProductDetail from "./pages/product/ProductDetail";
 import Wishlist from "./pages/wishlist/Wishlist";
 import Cart from "./pages/order/cart";
+import AddressList from "./pages/order/adresslist";
 
 function App() {
   return (
@@ -52,6 +53,7 @@ function App() {
         <Route path="/products/:sku/:variantSku" element={<ProductDetail />} />
         <Route path="/Profile" element={<Profile />} />
         <Route path="/Cart" element={<Cart />} />
+        <Route path="/address" element={<AddressList />} />
       </Route>
       {/* Auth Pages */}
       <Route path="/login" element={<Login />} />

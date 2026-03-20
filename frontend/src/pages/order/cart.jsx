@@ -5,7 +5,7 @@ import {
   updateCartItem,
   deleteCartItem,
   clearCart,
-} from "../../services/api/cartApi";
+} from "../../services/api/order/cartApi";
 import { getProducts } from "../../services/api/productAddApi";
 
 /* ─── Auth helper ────────────────────────────────────────────────────────────── */

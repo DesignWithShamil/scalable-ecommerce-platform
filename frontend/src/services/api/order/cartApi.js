@@ -1,4 +1,4 @@
-import { orderApi } from "../orderApi"; // You can also make a separate cartApi base if needed
+import { orderApi } from "../../orderApi"; // You can also make a separate cartApi base if needed
 
 // -------------------- Cart APIs --------------------
 

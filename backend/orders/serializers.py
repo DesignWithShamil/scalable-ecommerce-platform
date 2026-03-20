@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import CartItem, Cart
+from .models import Address, CartItem, Cart
 from product.models import ProductVariant  
 from rest_framework.exceptions import ValidationError
 
@@ -40,3 +40,28 @@ class CartItemSerializer(serializers.ModelSerializer):
             quantity=quantity
         )
         return item
+    
+
+class AddressSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Address
+        fields = "__all__"
+        read_only_fields = ["user"]
+
+    def create(self, validated_data):
+        user = self.context["request"].user
+
+        # If setting default → unset other defaults
+        if validated_data.get("is_default"):
+            Address.objects.filter(user=user, is_default=True).update(is_default=False)
+
+        return Address.objects.create(user=user, **validated_data)
+
+    def update(self, instance, validated_data):
+        user = self.context["request"].user
+
+        # Handle default switching
+        if validated_data.get("is_default"):
+            Address.objects.filter(user=user, is_default=True).exclude(id=instance.id).update(is_default=False)
+
+        return super().update(instance, validated_data)
