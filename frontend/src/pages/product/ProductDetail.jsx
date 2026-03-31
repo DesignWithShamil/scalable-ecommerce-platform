@@ -7,7 +7,8 @@ import {
   deleteWishlist,
 } from "../../services/api/wishlistApi";
 import { addCartItem } from "../../services/api/order/cartApi";
-
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../features/cart/cartSlice";
 /* ─── Auth ── */
 const isLoggedIn = () =>
   !!(
@@ -1185,7 +1186,7 @@ function RelatedCard({ product: p }) {
 export default function ProductDetail() {
   const { sku, variantSku } = useParams();
   const nav = useNavigate();
-
+  const dispatch = useDispatch();
   const [product, setProduct] = useState(null);
   const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1333,6 +1334,7 @@ export default function ProductDetail() {
     setCartError("");
     try {
       await addCartItem({ variant: selV.id, quantity: qty });
+      dispatch(addToCart({ id: selV.id, quantity: qty, variant: selV.id })); // ← add
       setCartModal(true);
     } catch (err) {
       handleCartError(err);
@@ -1341,29 +1343,16 @@ export default function ProductDetail() {
     }
   };
 
-  const buyNow = async () => {
-    if (oos || !selV || cartLoading) return;
-    if (!isLoggedIn()) {
-      setLoginModal(true);
-      return;
-    }
-    setCartLoading(true);
-    setCartError("");
-    try {
-      await addCartItem({ variant: selV.id, quantity: qty });
-      nav("/checkout");
-    } catch (err) {
-      const msg =
-        err?.response?.data?.detail ||
-        err?.response?.data?.message ||
-        err?.response?.data?.non_field_errors?.[0] ||
-        (typeof err?.response?.data === "string" ? err.response.data : "") ||
-        "Failed to process. Please try again.";
-      setCartError(msg);
-    } finally {
-      setCartLoading(false);
-    }
-  };
+const buyNow = async () => {
+  if (oos || !selV || cartLoading) return;
+
+  if (!isLoggedIn()) {
+    setLoginModal(true);
+    return;
+  }
+
+  nav(`/checkout?variantId=${selV.id}&qty=${qty}&direct=true`);
+};
 
   const pickAttr = useCallback(
     (type, id) => {

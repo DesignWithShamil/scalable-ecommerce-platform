@@ -7,6 +7,13 @@ import {
   clearCart,
 } from "../../services/api/order/cartApi";
 import { getProducts } from "../../services/api/productAddApi";
+import { useDispatch } from "react-redux";
+import {
+  setCart,
+  removeFromCart,
+  clearCartState,
+} from "../../features/cart/cartSlice";
+
 
 /* ─── Auth helper ────────────────────────────────────────────────────────────── */
 const isLoggedIn = () =>
@@ -1009,6 +1016,7 @@ function OrderSummary({
 
 /* ─── Main Cart ───────────────────────────────────────────────────────────────── */
 export default function Cart() {
+  const dispatch = useDispatch();
   const nav = useNavigate();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1090,6 +1098,7 @@ export default function Cart() {
       const list =
         data?.results ?? data?.items ?? (Array.isArray(data) ? data : []);
       setItems(list);
+      dispatch(setCart(list)); 
       // Fire live stock check immediately after cart loads
       if (list.length > 0) enrichWithLiveStock(list);
     } catch (err) {
@@ -1135,6 +1144,7 @@ export default function Cart() {
     try {
       await deleteCartItem(id);
       setItems((prev) => prev.filter((i) => i.id !== id));
+      dispatch(removeFromCart(id));
     } catch {
       setError("Failed to remove item.");
     } finally {
@@ -1155,6 +1165,7 @@ export default function Cart() {
     try {
       await clearCart();
       setItems([]);
+      dispatch(clearCartState());  
     } catch {
       setError("Failed to clear cart.");
     } finally {

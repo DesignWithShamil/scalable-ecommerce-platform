@@ -1,46 +1,49 @@
 import axios from "axios";
 import { ORDER_URL } from "./ServerUrl";
 
-// Reusable order API function
-export const orderApi = async (method, url, body = null) => {
-  const token = localStorage.getItem("token"); // Get auth token if any
+/**
+ * Reusable Order API function
+ * @param {string} method  - HTTP method: GET | POST | PATCH | DELETE
+ * @param {string} url     - Endpoint path (appended to ORDER_URL)
+ * @param {object|null} body   - Request body (ignored for GET)
+ * @param {object|null} params - Query params (filters, pagination, ordering)
+ */
+export const orderApi = async (method, url, body = null, params = null) => {
+  const token = localStorage.getItem("token");
 
   const headers = {};
 
-  // If body is NOT FormData, send as JSON
-  if (!(body instanceof FormData)) {
+  // Set Content-Type only for non-FormData bodies
+  if (body && !(body instanceof FormData)) {
     headers["Content-Type"] = "application/json";
   }
 
-  // Add token if present
+  // Attach auth token if present
   if (token) {
     headers["Authorization"] = `Token ${token}`;
   }
 
   const config = {
-    method: method,
+    method,
     url: `${ORDER_URL}${url}`,
-    headers: headers,
+    headers,
+    params, // Query string params (filters + pagination)
   };
 
+  // Attach body only for non-GET requests
   if (method !== "GET" && body) {
     config.data = body;
   }
 
   try {
     const response = await axios(config);
-    return response;
+    // Return response.data directly — callers don't need to unwrap
+    return response.data;
   } catch (error) {
-    // Throw backend error so component can catch
     if (error.response) {
-      throw error;
-    } else {
-      throw {
-        response: {
-          status: 500,
-          data: { message: "Server not responding" },
-        },
-      };
+      // Re-throw backend error object so callers can read .message / .detail
+      throw error.response.data;
     }
+    throw { message: "Server not responding. Please try again.", status: 500 };
   }
 };

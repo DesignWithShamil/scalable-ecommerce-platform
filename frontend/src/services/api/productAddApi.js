@@ -21,6 +21,7 @@ export const createProduct = (data) => productApi("POST", "products/", data);
 export const updateProduct = (id, data) =>
   productApi("PATCH", `products/${id}/`, data);
 
+
 export const deleteProduct = (id) => productApi("DELETE", `products/${id}/`);
 
 // ----------------------
