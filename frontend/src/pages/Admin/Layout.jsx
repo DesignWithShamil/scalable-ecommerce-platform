@@ -52,7 +52,7 @@ function Layout() {
         <Header toggleSidebar={toggleSidebar} />
 
         {/* Main content */}
-        <main className="p-4 md:p-6">
+        <main className="p-1 md:p-1">
           <div className="container mx-auto">
             <Outlet />
           </div>

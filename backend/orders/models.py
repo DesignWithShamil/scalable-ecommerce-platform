@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models,transaction
 from product.models import ProductVariant
 from django.contrib.auth.models import User
 class Cart(models.Model):
@@ -52,3 +52,83 @@ class Address(models.Model):
 
     def __str__(self):
         return f"{self.name}, {self.city} - {self.pincode}"
+
+    
+class Order(models.Model):
+
+    STATUS_CHOICES = (
+        ("pending", "Pending"),
+        ("confirmed", "Confirmed"),
+        ("shipped", "Shipped"),
+        ("delivered", "Delivered"),
+        ("cancelled", "Cancelled"),
+    )
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="orders"
+    )
+
+    address = models.TextField()
+    total_amount = models.DecimalField(max_digits=10, decimal_places=2)
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="pending"
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Order #{self.id} - {self.user.username}"
+
+    # 🔥 ADD THIS METHOD
+    def cancel(self):
+        # ❌ already cancelled
+        if self.status == "cancelled":
+            return
+
+        # ❌ block cancel after shipped/delivered
+        if self.status in ["shipped", "delivered"]:
+            raise ValueError("Cannot cancel this order")
+
+        with transaction.atomic():
+            # ✅ restore stock
+            for item in self.items.all():
+                variant = item.product_variant
+                variant.stock += item.quantity
+                variant.save()
+
+            # ✅ update status
+            self.status = "cancelled"
+            self.save()
+
+
+
+
+class OrderItem(models.Model):
+    order = models.ForeignKey(
+        'Order',
+        on_delete=models.CASCADE,
+        related_name='items'
+    )
+    product_variant = models.ForeignKey(
+        ProductVariant,
+        on_delete=models.PROTECT,
+        related_name='order_items'
+    )
+    quantity = models.PositiveIntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)  # snapshot price
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        # You can choose whichever representation you prefer
+        return f"{self.product_variant.product.name} ({self.product_variant.sku}) x {self.quantity}"
+
+    def get_total(self):
+        return self.quantity * self.price

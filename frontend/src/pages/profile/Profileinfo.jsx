@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { User_profileAPI } from "../services/api/authAPi";
+import { User_profileAPI } from "../../services/api/authAPi";
+
+
+
 
 function Profile() {
   const navigate = useNavigate();
@@ -131,7 +134,31 @@ function Profile() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-gray-50 lg:py-8">
+      <div className="py-3 px-4">
+        <button
+          onClick={() => navigate("/profile")}
+          className="  lg:hidden flex items-center gap-2 rounded-full bg-white border border-stone-200 shadow-sm px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-50 active:scale-95 transition-all duration-150"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M9 14L4 9L9 4"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M4 9H14.5C17 9 20 10.5 20 15C20 19 17 20 14.5 20H12"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Back
+        </button>
+      </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
@@ -334,53 +361,7 @@ function Profile() {
               )}
             </div>
 
-            {/* Recent Orders */}
-            <div className="bg-white shadow rounded-lg overflow-hidden mt-6">
-              <div className="px-6 py-5 border-b border-gray-200">
-                <h2 className="text-xl font-semibold text-gray-800">
-                  Recent Orders
-                </h2>
-              </div>
-              <div className="px-6 py-5">
-                <div className="space-y-4">
-                  {/* Sample order items - replace with actual data */}
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                    <div>
-                      <p className="font-medium text-gray-900">Order #12345</p>
-                      <p className="text-sm text-gray-500">
-                        Placed on March 15, 2024
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-medium text-gray-900">$129.99</p>
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        Delivered
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                    <div>
-                      <p className="font-medium text-gray-900">Order #12344</p>
-                      <p className="text-sm text-gray-500">
-                        Placed on March 10, 2024
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-medium text-gray-900">$79.99</p>
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                        Processing
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <button
-                  onClick={() => navigate("/orders")}
-                  className="mt-4 w-full text-center text-blue-600 hover:text-blue-800 text-sm font-medium"
-                >
-                  View All Orders →
-                </button>
-              </div>
-            </div>
+            
           </div>
 
           {/* Sidebar */}
@@ -471,24 +452,8 @@ function Profile() {
               </div>
             </div>
 
-            {/* Wishlist Summary */}
-            <div className="bg-white shadow rounded-lg overflow-hidden mt-6">
-              <div className="px-6 py-5 border-b border-gray-200">
-                <h2 className="text-xl font-semibold text-gray-800">
-                  Wishlist
-                </h2>
-              </div>
-              <div className="px-6 py-5">
-                <p className="text-3xl font-bold text-gray-900">3</p>
-                <p className="text-sm text-gray-500 mt-1">items saved</p>
-                <button
-                  onClick={() => navigate("/wishlist")}
-                  className="mt-4 w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition text-sm font-medium"
-                >
-                  View Wishlist
-                </button>
-              </div>
-            </div>
+           
+           
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import Register from "./pages/auth/Register";
 import Resetpassword from "./pages/auth/Reset_password";
 import Home from "./pages/Home";
 import Layout from "./pages/Layout";
-import Profile from "./pages/Profile";
+import Profile from "./pages/profile/Profileinfo";
 import Login from "./pages/auth/login";
 
 import Dashboard from "./pages/Admin/Dashborad";
@@ -24,7 +24,13 @@ import Products from "./pages/product/Products";
 import ProductDetail from "./pages/product/ProductDetail";
 import Wishlist from "./pages/wishlist/Wishlist";
 import Cart from "./pages/order/cart";
-import AddressList from "./pages/order/adresslist";
+import Checkout from "./pages/order/checkout";
+import AddressList from "./pages/profile/adresslist";
+import ProfileSidebar from "./pages/profile/profile";
+import Orders from "./pages/profile/orderinfo";
+import AdminOrdersPage from "./pages/Admin/Adminorderspage";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
@@ -44,16 +50,23 @@ function App() {
         <Route path="products" element={<ProductCreatePage />} />
         <Route path="productslist" element={<ProductList />} />
         <Route path="productsedit/:id" element={<ProductEdit />} />
+        <Route path="orders" element={<AdminOrdersPage />} />
       </Route>
       {/* User Layout */}
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/Products" element={<Products />} />
+        <Route path="/About" element={<About />} />
+        <Route path="/Contact" element={<Contact />} />
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/products/:sku/:variantSku" element={<ProductDetail />} />
-        <Route path="/Profile" element={<Profile />} />
         <Route path="/Cart" element={<Cart />} />
-        <Route path="/address" element={<AddressList />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/profile" element={<ProfileSidebar />}>
+          <Route path="info" element={<Profile />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="address" element={<AddressList />} />
+        </Route>
       </Route>
       {/* Auth Pages */}
       <Route path="/login" element={<Login />} />

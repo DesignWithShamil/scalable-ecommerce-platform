@@ -124,7 +124,7 @@ function Sidebar({ isOpen, toggleSidebar, isCollapsed, toggleCollapse }) {
           id: "orders",
           icon: ShoppingCart,
           label: "Orders",
-          href: "#",
+          href: "/admin/orders",
           badge: "12",
         },
         {

@@ -313,6 +313,7 @@ export default function ProductEdit() {
       const payload = { name: productName, description, is_active: isActive };
       if (subCategory) payload.subcategory = subCategory;
       await updateProduct(id, payload);
+      console.log("All Combos:", combos);
 
       await Promise.all(
         combos.map((combo) => {

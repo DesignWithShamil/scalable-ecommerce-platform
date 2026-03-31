@@ -11,7 +11,7 @@ function Layout() {
       <Header />
 
       {/* Main content */}
-      <main className="flex-1 container mx-auto p-4">
+      <main className="flex-1 container mx-auto p-2 lg:p-4">
         <Outlet /> {/* This renders the page component based on route */}
       </main>
 
